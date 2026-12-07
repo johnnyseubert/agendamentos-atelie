@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da Agenda</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#faf6f3">
+  <link rel="icon" href="/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin">
+  <div class="glitter-bg" aria-hidden="true"></div>
+  <!-- Login -->
+  <main id="login" class="login" hidden>
+    <form id="login-form" class="card">
+      <img class="login-bow" src="/img/laco.png" alt="" aria-hidden="true">
+      <img class="login-logo" src="/img/logo.png" alt="Ateliê Lihn" width="639" height="522">
+      <h1>Painel da Agenda</h1>
+      <p class="muted">Área só da equipe do ateliê.</p>
+      <label id="who-field" hidden>Quem é você?
+        <select name="who"></select>
+      </label>
+      <label>Senha
+        <input type="password" name="password" autocomplete="current-password" required autofocus>
+      </label>
+      <p id="login-error" class="error" hidden></p>
+      <button class="block">Entrar</button>
+    </form>
+  </main>
+
+  <!-- Painel -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="topbar-in">
+        <span class="top-brand"><img src="/img/selo.png" alt="" width="40" height="38"><strong id="top-name">Painel</strong></span>
+        <div class="row">
+          <a class="btn ghost sm" href="/" target="_blank" rel="noopener">Ver página das clientes</a>
+          <button class="ghost sm" id="logout">Sair</button>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="agenda" class="on">Agenda</button>
+        <button data-tab="clientes" data-owner>Clientes</button>
+        <button data-tab="servicos" data-owner>Serviços</button>
+        <button data-tab="horarios" data-owner>Horários</button>
+        <button data-tab="folgas" data-owner>Folgas</button>
+        <button data-tab="equipe" data-owner>Equipe</button>
+        <button data-tab="ajustes">Ajustes</button>
+      </nav>
+    </header>
+
+    <main class="panel">
+      <section id="tab-agenda"></section>
+      <section id="tab-clientes" hidden></section>
+      <section id="tab-servicos" hidden></section>
+      <section id="tab-horarios" hidden></section>
+      <section id="tab-folgas" hidden></section>
+      <section id="tab-equipe" hidden></section>
+      <section id="tab-ajustes" hidden></section>
+    </main>
+  </div>
+
+  <!-- Janela de agendamento (novo / editar) -->
+  <dialog id="dlg">
+    <form id="appt-form" method="dialog">
+      <h2 id="dlg-title">Novo agendamento</h2>
+      <p id="dlg-reward" class="reward-note" hidden></p>
+      <label id="pro-field" hidden>Profissional
+        <select name="pro"></select>
+      </label>
+      <fieldset class="svc-pick">
+        <legend>Serviços <span class="hint">Marque um ou mais</span></legend>
+        <div id="svc-pick"></div>
+      </fieldset>
+      <div class="grid2 stack-sm">
+        <label>Dia <input type="date" name="date" required></label>
+        <label>Horário <input type="time" name="time" required></label>
+      </div>
+      <div id="free-slots" class="free-slots"></div>
+      <div class="grid2">
+        <label>Duração (min) <input type="number" name="duration" min="5" max="720" step="5" required></label>
+        <label>Valor (R$) <input name="price" inputmode="decimal" placeholder="opcional"></label>
+      </div>
+      <label>Nome da cliente <input name="name" required maxlength="80"></label>
+      <label>WhatsApp <input name="phone" type="tel" inputmode="tel" placeholder="(11) 91234-5678"></label>
+      <label>Observações <textarea name="notes" maxlength="500"></textarea></label>
+      <label id="status-field">Situação
+        <select name="status">
+          <option value="confirmado">Confirmado</option>
+          <option value="pendente">Aguardando confirmação</option>
+          <option value="faltou">Não veio</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </label>
+      <p id="dlg-error" class="error" hidden></p>
+      <div class="row dlg-actions">
+        <button type="button" class="ghost" id="dlg-cancel">Fechar</button>
+        <button type="submit" id="dlg-save">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

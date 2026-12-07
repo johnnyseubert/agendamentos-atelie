@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agende seu horário</title>
+  <meta name="theme-color" content="#5a2d1f">
+  <link rel="icon" href="/icone.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preload" as="image" href="/img/logo.png">
+</head>
+<body class="cliente">
+  <div class="glitter-bg" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="account-bar" id="account-bar"></div>
+    <div class="twinkles" aria-hidden="true">
+      <i style="--x:8%;--y:18%;--d:0s;--s:14px"></i><i style="--x:88%;--y:70%;--d:1.2s;--s:18px"></i>
+      <i style="--x:14%;--y:82%;--d:2.1s;--s:10px"></i><i style="--x:92%;--y:28%;--d:.6s;--s:12px"></i>
+      <i style="--x:50%;--y:6%;--d:1.7s;--s:9px"></i><i style="--x:70%;--y:92%;--d:2.6s;--s:11px"></i>
+    </div>
+    <div class="hero-card">
+      <img class="deco bow-tr" src="/img/laco.png" alt="" aria-hidden="true">
+      <img class="deco bow-bl" src="/img/laco.png" alt="" aria-hidden="true">
+      <img class="deco spark-tl" src="/img/brilho.png" alt="" aria-hidden="true">
+      <h1 class="sr-only" id="studio-name">Ateliê Lihn</h1>
+      <img class="hero-logo" src="/img/logo.png" alt="Ateliê Lihn · Beleza, cuidado e autoestima" width="639" height="522">
+      <span class="pill-dark">Agendamento online</span>
+      <p class="script">manicure &amp; nail designer</p>
+    </div>
+    <div class="wrap"><p id="welcome" class="welcome"></p></div>
+  </header>
+
+  <main class="wrap">
+    <ol class="steps" id="steps">
+      <li data-step="1">Serviço</li>
+      <li data-step="2">Dia</li>
+      <li data-step="3">Horário</li>
+      <li data-step="4">Seus dados</li>
+    </ol>
+
+    <div id="summary" class="summary"></div>
+
+    <section class="step" id="step-1">
+      <h2 class="fancy"><span>Escolha seus</span>Serviços</h2>
+      <p class="muted small">Pode escolher mais de um. A gente calcula o tempo de tudo junto.</p>
+      <div id="services" class="service-list"><p class="loading">Carregando…</p></div>
+      <div class="continue-bar" id="continue-bar" hidden>
+        <span id="combo-text"></span>
+        <button id="continue">Escolher o dia →</button>
+      </div>
+    </section>
+
+    <section class="step" id="step-2" hidden>
+      <button class="ghost sm back" data-go="1">← Trocar serviço</button>
+      <div id="pro-pick" hidden></div>
+      <h2 id="day-title" class="fancy"><span>Escolha o</span>Dia</h2>
+      <div id="calendar" class="calendar"></div>
+    </section>
+
+    <section class="step" id="step-3" hidden>
+      <button class="ghost sm back" data-go="2">← Trocar dia</button>
+      <h2 class="fancy"><span>Escolha o</span>Horário</h2>
+      <div id="times"></div>
+    </section>
+
+    <section class="step" id="step-4" hidden>
+      <button class="ghost sm back" data-go="3">← Trocar horário</button>
+      <h2 class="fancy"><span>Quase lá!</span>Seus dados</h2>
+      <form id="form" class="card" novalidate>
+        <div id="logged-as" class="logged-as" hidden></div>
+        <div id="guest-fields">
+          <p class="small muted login-hint">Já tem conta? <button type="button" class="link" data-login>Entre aqui</button> e acompanhe sua fidelidade.</p>
+          <label>Seu nome
+            <input name="name" autocomplete="name" required maxlength="80">
+          </label>
+          <label>Seu WhatsApp (com DDD)
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" required>
+          </label>
+        </div>
+        <label>Observação <span class="hint">Opcional. Ex.: quero fazer francesinha</span>
+          <textarea name="notes" maxlength="500"></textarea>
+        </label>
+        <div id="reward-box" class="reward-box" hidden></div>
+        <div id="pin-box" class="pin-box" hidden>
+          <label class="check"><input type="checkbox" name="make_account"> <span id="pin-box-text">Criar minha conta</span></label>
+          <label id="pin-field" hidden>Crie uma senha de 4 números <span class="hint">Para entrar depois com seu WhatsApp</span>
+            <input name="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" pattern="\d{4}" placeholder="••••">
+          </label>
+        </div>
+        <p id="form-error" class="error" hidden></p>
+        <button type="submit" class="block" id="submit">Confirmar agendamento</button>
+      </form>
+    </section>
+
+    <section class="step" id="step-done" hidden>
+      <div class="done-box" id="done"></div>
+    </section>
+
+    <!-- Entrar / criar conta -->
+    <section class="step" id="step-login" hidden>
+      <button class="ghost sm back" data-back>← Voltar</button>
+      <h2 id="auth-title">Entrar na minha conta</h2>
+      <p class="muted small" id="auth-intro"></p>
+      <div class="seg" role="tablist">
+        <button type="button" data-mode="entrar" class="on">Já tenho conta</button>
+        <button type="button" data-mode="cadastro">Criar conta</button>
+      </div>
+      <form id="auth-form" class="card" novalidate>
+        <label id="auth-name" hidden>Seu nome
+          <input name="name" autocomplete="name" maxlength="80">
+        </label>
+        <label>Seu WhatsApp (com DDD)
+          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678">
+        </label>
+        <label><span id="pin-label">Sua senha de 4 números</span>
+          <input name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" placeholder="••••">
+        </label>
+        <p id="auth-error" class="error" hidden></p>
+        <button class="block" id="auth-submit">Entrar</button>
+      </form>
+      <p class="muted small" style="margin-top:1rem;text-align:center" id="forgot"></p>
+    </section>
+
+    <!-- Minha conta -->
+    <section class="step" id="step-account" hidden>
+      <div id="account"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer"></footer>
+
+  <script src="/cliente.js"></script>
+</body>
+</html>
